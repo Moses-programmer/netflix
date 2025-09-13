@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Media Carousel (CSS Only)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Netflix</h1>
+    <h1>An amazing movie!</h1>
+    <p>A description of the amazing movie that we think you'd really like to watch right now</p>
+
+
+    <div class="container">
+        <h2>Trending Now</h2>
+        <div class="carousel-wrapper">
+            <button class="arrow left">&#10094;</button>
+            <div class="carousel">
+                <img src="images/movie.jpg" alt="">
+                <img src="images/movie.jpg" alt="">
+                <img src="images/movie.jpg" alt="">
+                <img src="images/movie.jpg" alt="">
+                <img src="images/movie.jpg" alt="">
+                <img src="images/movie.jpg" alt="">
+                <img src="images/movie.jpg" alt="">
+                <img src="images/movie.jpg" alt="">
+            </div>
+            <button class="arrow right">&#10095;</button>
+        </div>
+    </div>
+
+    </div>
+
+    <div class="container">
+        <h2>Watched</h2>
+        <div class="carousel-wrapper">
+            <button class="arrow left">&#10094;</button>
+            <div class="carousel">
+                <img src="images/movie.jpg" alt="">
+                <img src="images/movie.jpg" alt="">
+                <img src="images/movie.jpg" alt="">
+                <img src="images/movie.jpg" alt="">
+                <img src="images/movie.jpg" alt="">
+                <img src="images/movie.jpg" alt="">
+                <img src="images/movie.jpg" alt="">
+                <img src="images/movie.jpg" alt="">
+            </div>
+            <button class="arrow right">&#10095;</button>
+        </div>
+    </div>
+
+
+
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+<style>
+    body {
+        margin: 0;
+        background: #000;
+        color: #fff;
+        font-family: sans-serif;
+
+    }
+
+    h1:first-of-type {
+        text-align: left;
+        /* First h1 aligned left */
+        color: red;
+        /* Just to make it obvious */
+    }
+
+    h1:nth-of-type(2) {
+        text-align: center;
+        /* Second h1 centered */
+        color: blue;
+    }
+  
+    p{
+        margin-left: 1rem;
+    }
+
+    h2 {
+        margin-left: 1rem;
+    }
+
+    .carousel-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .carousel {
+        display: flex;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        /* smooth scroll */
+        gap: 0.5rem;
+        padding: 1rem;
+        scrollbar-width: none;
+        background-color: white;
+    }
+
+    .carousel::-webkit-scrollbar {
+        display: none;
+        /* hides scrollbar in Chrome/Safari */
+    }
+
+    .carousel img {
+        flex: 0 0 auto;
+        /* prevents shrinking */
+        width: 200px;
+        height: 200px;
+        scroll-snap-align: start;
+        /* snaps images nicely */
+        border-radius: 6px;
+    }
+
+    .arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        border: none;
+        font-size: 2rem;
+        padding: 0.5rem;
+        cursor: pointer;
+        z-index: 2;
+        border-radius: 50%;
+    }
+
+    .arrow.left {
+        left: 5px;
+    }
+
+    .arrow.right {
+        right: 5px;
+    }
+
+    .arrow:hover {
+        background: rgba(255, 255, 255, 0.8);
+        color: black;
+    }
+</style>
